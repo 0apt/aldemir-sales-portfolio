@@ -14,88 +14,139 @@ import {
   Code2,
   ChevronRight,
   Terminal,
-  ExternalLink
+  ExternalLink,
+  Shield,
+  Cpu,
+  Lock,
+  Server,
+  Copy,
+  Check,
+  FileText
 } from 'lucide-react';
+import TechBackground from './components/TechBackground';
+import TerminalDrawer from './components/TerminalDrawer';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('about');
+  const [isTerminalOpen, setIsTerminalOpen] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText('aldemirsalesmoreira@gmail.com');
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2000);
+  };
 
   return (
-    <div className="min-h-screen max-w-5xl mx-auto p-4 md:p-12 space-y-8 overflow-x-hidden">
-      {/* Header Section - Inspired by the first image but simplified */}
-      <header className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 simple-card flex flex-col md:flex-row items-center md:items-start gap-8">
-          <div className="relative">
-            <div className="w-32 h-32 border-2 border-border overflow-hidden bg-white/5">
-              <img 
-                src="https://img.lightshot.app/96VDoqSDSBy-qj4LcWv4qQ.png" 
-                alt="Aldemir Sales" 
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-[center_10%] grayscale hover:grayscale-0 transition-all duration-500"
-              />
-            </div>
-            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-bg border border-border px-3 py-0.5 flex items-center gap-2">
-              <div className="w-2 h-2 bg-white animate-pulse" />
-              <span className="text-[9px] font-mono text-white uppercase tracking-widest">Online</span>
-            </div>
+    <div className="relative min-h-screen bg-bg text-text font-sans">
+      {/* Tech Background with watermarked Linux, </>, Cybersec & Dev icons */}
+      <TechBackground />
+
+      <TerminalDrawer 
+        isOpen={isTerminalOpen} 
+        onClose={() => setIsTerminalOpen(false)} 
+      />
+
+      <div className="relative z-10 min-h-screen max-w-5xl mx-auto p-4 md:p-12 space-y-8 overflow-x-hidden">
+        {/* Top Header Bar with Integrated CLI Trigger */}
+        <div className="flex items-center justify-between border-b border-white/10 pb-3 text-[10px] font-mono text-text-muted">
+          <div className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-white/80" />
+            <span className="text-white font-medium">aldemirsales.dev</span>
+            <span className="hidden sm:inline text-white/40">| Linux Shell & Back-end</span>
           </div>
+          <button
+            onClick={() => setIsTerminalOpen(true)}
+            className="flex items-center gap-1.5 px-2.5 py-1 bg-white/5 border border-white/15 hover:border-white/40 text-white rounded transition-all cursor-pointer hover:bg-white/10"
+            title="Abrir Terminal CLI Interativo"
+          >
+            <Terminal size={12} className="text-white/80" />
+            <span>Terminal CLI</span>
+          </button>
+        </div>
 
-          <div className="flex-1 space-y-4 text-center md:text-left">
-            <div className="flex items-center justify-center md:justify-start gap-2 text-text-muted font-mono text-[10px] tracking-widest uppercase">
-              <Terminal size={12} />
-              <span>Backend_Developer_&_ADS_Student</span>
+        {/* Header Section */}
+        <header className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="lg:col-span-2 simple-card flex flex-col md:flex-row items-center md:items-start gap-8">
+            <div className="relative">
+              <div className="w-32 h-32 border-2 border-border overflow-hidden bg-white/5">
+                <img 
+                  src="https://img.lightshot.app/96VDoqSDSBy-qj4LcWv4qQ.png" 
+                  alt="Aldemir Sales" 
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-[center_10%] grayscale hover:grayscale-0 transition-all duration-500"
+                />
+              </div>
+              <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-bg border border-border/80 px-2.5 py-0.5 flex items-center gap-1.5 rounded">
+                <span className="w-1.5 h-1.5 bg-white/80 rounded-full" />
+                <span className="text-[9px] font-mono text-white/90 uppercase tracking-widest font-medium">Online</span>
+              </div>
             </div>
-            
-            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
-              <span className="text-text-muted/40">&lt;</span>
-              <span>Aldemir Sales</span><span className="text-white animate-blink">|</span>
-              <span className="text-text-muted/40">/&gt;</span>
-            </h1>
 
-            <p className="text-text-muted text-sm leading-relaxed max-w-md">
-              Desenvolvedor Back-end e estudante de ADS, focado em criar soluções eficientes, escaláveis e orientadas a boas práticas.
-            </p>
+            <div className="flex-1 space-y-4 text-center md:text-left">
+              <div className="flex items-center justify-center md:justify-start gap-2 text-text-muted font-mono text-[10px] tracking-widest uppercase">
+                <Terminal size={12} className="text-white" />
+                <span>Back-end_&_Web_Developer</span>
+              </div>
+              
+              <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
+                <span className="text-text-muted/40">&lt;</span>
+                <span>Aldemir Sales</span><span className="text-white animate-blink">|</span>
+                <span className="text-text-muted/40">/&gt;</span>
+              </h1>
 
-            <div className="flex items-center justify-center md:justify-start gap-4 text-text-muted font-mono text-[10px]">
-              <div className="flex items-center gap-1.5">
-                <MapPin size={12} />
-                <span>Rio de Janeiro, Brasil</span>
+              <p className="text-text-muted text-sm leading-relaxed max-w-md">
+                Estudante do 3º período de ADS, focado no desenvolvimento de aplicações web e back-end escaláveis, APIs REST, integração de sistemas e administração Linux.
+              </p>
+
+              <div className="flex items-center justify-center md:justify-start gap-4 font-mono text-[10px]">
+                <div className="flex items-center gap-1.5 text-white">
+                  <MapPin size={12} className="text-white" />
+                  <span className="text-white">Rio de Janeiro, Brasil</span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Small Action Cards */}
-        <div className="flex flex-col gap-4">
-          <div className="simple-card flex-1 flex flex-col justify-center">
-            <span className="text-[9px] font-mono tracking-widest text-text-muted uppercase">Current_Status</span>
-            <h3 className="text-sm font-bold mt-1">Open to Work</h3>
-          </div>
-          <div className="simple-card flex-1 flex flex-col justify-center">
-            <span className="text-[9px] font-mono tracking-widest text-text-muted uppercase">Main_Focus</span>
-            <h3 className="text-sm font-bold mt-1">Backend & Automation</h3>
-          </div>
-        </div>
-      </header>
+          {/* Action / Focus Cards */}
+          <div className="flex flex-col gap-4">
+            {/* Status Card */}
+            <div className="simple-card flex-1 flex flex-col justify-center space-y-1 p-5 border-white/10 hover:border-white/25 transition-all">
+              <span className="text-[9px] font-mono tracking-widest text-text-muted uppercase">CURRENT_STATUS</span>
+              <h3 className="text-base font-bold text-white flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse inline-block" />
+                Open to Work
+              </h3>
+            </div>
 
-      {/* Navigation - Simplified tabs */}
-      <nav className="flex flex-wrap gap-4 md:gap-8 border-b border-border font-mono text-[10px] md:text-xs">
-        {['about', 'experience', 'projects', 'contact'].map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={`pb-4 px-1 relative transition-colors uppercase tracking-widest ${activeTab === tab ? 'text-white font-bold' : 'text-text-muted hover:text-white'}`}
-          >
-            {`{${tab}}`}
-            {activeTab === tab && (
-              <motion.div 
-                layoutId="navTab"
-                className="absolute bottom-0 left-0 right-0 h-0.5 bg-white"
-              />
-            )}
-          </button>
-        ))}
-      </nav>
+            {/* Main Focus Card */}
+            <div className="simple-card flex-1 flex flex-col justify-center space-y-1 p-5 border-white/10 hover:border-white/25 transition-all">
+              <span className="text-[9px] font-mono tracking-widest text-text-muted uppercase">MAIN_FOCUS</span>
+              <h3 className="text-sm font-bold text-white leading-snug">
+                Desenvolvimento Web & APIs REST
+              </h3>
+            </div>
+          </div>
+        </header>
+
+        {/* Navigation - Simplified tabs */}
+        <nav className="flex flex-wrap items-center gap-4 md:gap-8 border-b border-border font-mono text-[10px] md:text-xs">
+          {['about', 'experience', 'projects', 'contact'].map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`pb-4 px-1 relative transition-colors uppercase tracking-widest ${activeTab === tab ? 'text-white font-bold' : 'text-text-muted hover:text-white'}`}
+            >
+              {`{${tab}}`}
+              {activeTab === tab && (
+                <motion.div 
+                  layoutId="navTab"
+                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-white"
+                />
+              )}
+            </button>
+          ))}
+        </nav>
 
       {/* Content Grid */}
       <main className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
@@ -106,28 +157,84 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               className="space-y-6 w-full"
             >
-              {/* Studying */}
+              {/* Technical Skills & Stack */}
               <section className="simple-card space-y-6">
-                <h2 className="text-[10px] font-mono tracking-[0.3em] text-text-muted uppercase font-bold">Studying</h2>
-                <div className="flex flex-wrap gap-2">
-                  {['Python', 'GitHub', 'Workflow automation n8n', 'AWS'].map((item) => (
-                    <div 
-                      key={item}
-                      className="px-3 py-1.5 bg-white/5 border border-border font-mono text-[11px] text-text-muted hover:text-white transition-colors"
-                    >
-                      {item}
+                <h2 className="text-[10px] font-mono tracking-[0.3em] text-text-muted uppercase font-bold">Habilidades Técnicas</h2>
+                <div className="space-y-4">
+                  <div>
+                    <span className="text-[10px] font-mono text-white/90 uppercase tracking-widest block mb-2 flex items-center gap-1.5">
+                      <Code2 size={12} className="text-white" /> Desenvolvimento & Back-end
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {['Python', 'TypeScript', 'JavaScript', 'Node.js', 'APIs REST', 'React'].map((item) => (
+                        <div key={item} className="px-3 py-1 bg-white/5 border border-white/10 font-mono text-[11px] text-white hover:border-white/30 transition-all">
+                          {item}
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-mono text-white/90 uppercase tracking-widest block mb-2 flex items-center gap-1.5">
+                      <Server size={12} className="text-white" /> Cloud & Infraestrutura
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {['AWS', 'Firebase (Auth & Firestore)', 'Git', 'GitHub', 'Git Flow', 'n8n'].map((item) => (
+                        <div key={item} className="px-3 py-1 bg-white/5 border border-white/10 font-mono text-[11px] text-white hover:border-white/30 transition-all">
+                          {item}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-mono text-white/90 uppercase tracking-widest block mb-2 flex items-center gap-1.5">
+                      <Shield size={12} className="text-white" /> Linux & Segurança Aplicada
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {['Linux (Servidores & Shell)', 'Segurança da Informação', 'Controle de Acesso', 'HTTP/HTTPS & Redes'].map((item) => (
+                        <div key={item} className="px-3 py-1 bg-white/5 border border-white/10 font-mono text-[11px] text-white hover:border-white/30 transition-all">
+                          {item}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </section>
 
               {/* Education */}
               <section className="simple-card space-y-6">
-                <h2 className="text-[10px] font-mono tracking-[0.3em] text-text-muted uppercase font-bold">Formação</h2>
-                <div className="space-y-1">
-                  <h3 className="text-lg font-bold">Análise e Desenvolvimento de Sistemas</h3>
-                  <p className="text-text-muted text-sm">UniCesumar EAD</p>
-                  <p className="text-[10px] font-mono text-text-muted/60 mt-2">2025 — Aug 2027 (Expected)</p>
+                <h2 className="text-[10px] font-mono tracking-[0.3em] text-text-muted uppercase font-bold">Formação Acadêmica</h2>
+                <div className="space-y-6">
+                  <div className="space-y-1 border-l-2 border-white/20 pl-4">
+                    <h3 className="text-lg font-bold">Análise e Desenvolvimento de Sistemas</h3>
+                    <p className="text-text-muted text-sm">UniCesumar EAD (3º Período)</p>
+                    <p className="text-[10px] font-mono text-text-muted/60 mt-2">Fev 2025 — Ago 2027 (Previsão)</p>
+                  </div>
+                  <div className="space-y-1 border-l-2 border-border pl-4">
+                    <h3 className="text-lg font-bold">Ensino Médio Completo</h3>
+                    <p className="text-text-muted text-sm">CE Fidélis Medeiros</p>
+                    <p className="text-[10px] font-mono text-text-muted/60 mt-2">Concluído em Nov 2023</p>
+                  </div>
+                </div>
+              </section>
+
+              {/* Cursos e Certificações */}
+              <section className="simple-card space-y-6">
+                <h2 className="text-[10px] font-mono tracking-[0.3em] text-text-muted uppercase font-bold">Cursos & Certificações</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {[
+                    { title: 'AWS Cloud Practitioner Essentials', issuer: 'AWS Training & Certification (Jul 2026)' },
+                    { title: 'Google IT Support Professional Certificate', issuer: 'Google / Coursera (180h)' },
+                    { title: 'Google AI Professional Certificate', issuer: 'Google / Coursera (120h)' },
+                    { title: 'Fundamentos de IA Generativa com Bedrock', issuer: 'Nexa / AWS (9h)' },
+                    { title: 'Lógica de Programação', issuer: 'Blip (26h)' },
+                    { title: 'Formação Administrativa', issuer: 'CIEE RJ (Mar 2025 — Jul 2026)' },
+                    { title: 'Microsoft 365 - Curso POP', issuer: 'Presencial (210h)' }
+                  ].map((cert, index) => (
+                    <div key={index} className="p-3 bg-white/5 border border-border/80 rounded space-y-1">
+                      <h4 className="text-xs font-bold text-white">{cert.title}</h4>
+                      <p className="text-[10px] font-mono text-text-muted">{cert.issuer}</p>
+                    </div>
+                  ))}
                 </div>
               </section>
             </motion.div>
@@ -140,23 +247,42 @@ export default function App() {
               className="space-y-6 w-full"
             >
               <section className="simple-card space-y-6">
-                <h2 className="text-[10px] font-mono tracking-[0.3em] text-text-muted uppercase font-bold">Experience</h2>
+                <h2 className="text-[10px] font-mono tracking-[0.3em] text-text-muted uppercase font-bold">Experiência Profissional</h2>
                 <div className="space-y-8">
-                  <div className="border-l border-border pl-6 space-y-3 relative">
-                    <div className="absolute w-2 h-2 bg-white -left-[4.5px] top-1.5" />
+                  {/* VELLOR IT */}
+                  <div className="border-l-2 border-white/20 pl-6 space-y-3 relative">
+                    <div className="absolute w-2.5 h-2.5 bg-white -left-[6px] top-1.5 rounded-full" />
                     <div className="space-y-1">
-                      <div className="flex justify-between items-baseline">
-                        <h3 className="text-sm font-bold">Jovem Aprendiz Administrativo - Responsabilidade Social</h3>
-                        <span className="text-[10px] font-mono text-text-muted">Mar 2025 — Present</span>
-                      </div>
-                      <p className="text-[11px] font-mono text-white/80">Águas do Rio • Aprendiz</p>
+                      <h3 className="text-base font-bold text-white">Co-Founder | Back-end & Systems Analysis</h3>
+                      <p className="text-[11px] font-mono text-white/80">VELLOR IT • Autônomo (Remoto, Rio de Janeiro)</p>
+                      <p className="text-[10px] font-mono text-text-muted">Jun 2026 — Presente</p>
                     </div>
                     <p className="text-xs text-text-muted leading-relaxed">
-                      Atuação no suporte administrativo, gestão de planilhas e dados, além de participação em ações de campo voltadas à Responsabilidade Social, visando aprendizado prático e a conscientização das pessoas sobre seus direitos e deveres.
+                      Co-Founder da VELLOR IT, startup voltada ao desenvolvimento de sistemas, plataformas web e soluções de automação para empresas. Atuo no back-end e arquitetura de sistemas, estruturação de soluções, organização e direcionamento técnico de projetos.
                     </p>
                     <div className="flex flex-wrap gap-2 pt-1">
-                      {['Microsoft Office', 'Gestão de Dados', 'Suporte Administrativo'].map(skill => (
-                        <span key={skill} className="text-[9px] font-mono text-text-muted/60 uppercase tracking-widest">
+                      {['Back-end', 'Análise de Sistemas', 'Automação', 'CRM/ERP', 'Soluções Digitais'].map(skill => (
+                        <span key={skill} className="px-2 py-0.5 bg-white/5 border border-border text-[9px] font-mono text-text-muted uppercase">
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Águas do Rio */}
+                  <div className="border-l-2 border-white/20 pl-6 space-y-3 relative">
+                    <div className="absolute w-2.5 h-2.5 bg-white -left-[6px] top-1.5 rounded-full" />
+                    <div className="space-y-1">
+                      <h3 className="text-base font-bold text-white">Jovem Aprendiz Administrativo - Responsabilidade Social</h3>
+                      <p className="text-[11px] font-mono text-white/80">Águas do Rio (Aegea) • Presencial (Rio de Janeiro, RJ)</p>
+                      <p className="text-[10px] font-mono text-text-muted">Mar 2025 — Presente</p>
+                    </div>
+                    <p className="text-xs text-text-muted leading-relaxed">
+                      Atuação na gestão, integridade e análise de dados para suporte em apresentações gerenciais. Atividades administrativas de comunicação institucional e participação em ações de campo para coleta de indicadores e relacionamento comunitário.
+                    </p>
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {['Gestão & Análise de Dados', 'Microsoft Office', 'Suporte Administrativo', 'Indicadores'].map(skill => (
+                        <span key={skill} className="px-2 py-0.5 bg-white/5 border border-border text-[9px] font-mono text-text-muted uppercase">
                           {skill}
                         </span>
                       ))}
@@ -173,6 +299,87 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               className="space-y-6 w-full"
             >
+              {/* Resumind Project */}
+              <section className="simple-card space-y-6 group hover:border-white/30 transition-colors">
+                <div className="flex justify-between items-start">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-xl font-bold">Resumind | Análise ATS</h3>
+                    </div>
+                    <p className="text-[10px] font-mono text-text-muted uppercase tracking-widest">Full Stack & AI Platform</p>
+                  </div>
+                  <div className="flex gap-3">
+                    <a href="https://github.com/aldemirsalesdev/resumind" target="_blank" rel="noopener noreferrer" className="text-white hover:text-white/80 transition-colors" title="Código-fonte no GitHub">
+                      <Github size={18} className="text-white" />
+                    </a>
+                    <a href="https://resumind.site" target="_blank" rel="noopener noreferrer" className="text-white hover:text-white/80 transition-colors" title="Acessar resumind.site">
+                      <ExternalLink size={18} className="text-white" />
+                    </a>
+                  </div>
+                </div>
+
+                <p className="text-sm text-text-muted leading-relaxed">
+                  O Resumind é uma plataforma que analisa e otimiza currículos utilizando Inteligência Artificial e critérios inspirados em sistemas ATS, amplamente utilizados por empresas no processo de recrutamento. A plataforma identifica oportunidades de melhoria, fornece recomendações objetivas e ajuda candidatos a aumentar as chances de aprovação nas etapas iniciais de processos seletivos.
+                </p>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-border/50">
+                  <div className="space-y-3">
+                    <h4 className="text-[10px] font-mono text-white uppercase tracking-widest">Destaques & Arquitetura</h4>
+                    <ul className="text-[11px] text-text-muted space-y-2">
+                      <li className="flex items-start gap-2">• Processamento e parsing de documentos (PDF Parse, Mammoth, Multer)</li>
+                      <li className="flex items-start gap-2">• Autenticação e persistência de dados (Firebase Auth & Firestore)</li>
+                      <li className="flex items-start gap-2">• Arquitetura Full Stack com segurança (Helmet, CORS, Rate Limiting)</li>
+                      <li className="flex items-start gap-2">• Integração de APIs de IA (Google Gemini API & Groq)</li>
+                    </ul>
+                  </div>
+                  <div className="space-y-3">
+                    <h4 className="text-[10px] font-mono text-white uppercase tracking-widest">Tecnologias Principais</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {[
+                        'Python',
+                        'TypeScript',
+                        'Node.js',
+                        'Firebase',
+                        'React',
+                        'Gemini API',
+                        'Groq'
+                      ].map(tag => (
+                        <span key={tag} className="px-2 py-1 bg-white/5 border border-border text-[9px] font-mono text-text-muted">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-3.5 bg-white/5 border border-border/60 rounded space-y-2 text-text-muted">
+                  <p className="text-[11px] font-mono text-white uppercase tracking-wider font-semibold">Transparência & Aprendizado</p>
+                  <p className="text-xs leading-relaxed">
+                    Utilizei Inteligência Artificial durante o desenvolvimento como ferramenta de apoio para pesquisa, validação de abordagens e revisão de implementações. Todas as decisões de arquitetura, implementação, testes, depuração e evolução do projeto passaram pela minha análise ao longo de quase dois meses de desenvolvimento contínuo.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 text-xs font-mono pt-2 border-t border-border/30">
+                  <a 
+                    href="https://resumind.site" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-white/5 border border-border/80 text-white hover:bg-white/10 hover:border-white transition-all rounded font-medium"
+                  >
+                    <ExternalLink size={14} className="text-white" />
+                    <span>resumind.site</span>
+                  </a>
+                  <a 
+                    href="https://github.com/aldemirsalesdev/resumind" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-white/5 border border-border/80 text-white hover:bg-white/10 hover:border-white transition-all rounded font-medium"
+                  >
+                    <Github size={14} className="text-white" />
+                    <span>github.com/aldemirsalesdev/resumind</span>
+                  </a>
+                </div>
+              </section>
               <section className="simple-card space-y-6 group hover:border-white/30 transition-colors">
                 <div className="flex justify-between items-start">
                   <div className="space-y-1">
@@ -180,11 +387,11 @@ export default function App() {
                     <p className="text-[10px] font-mono text-text-muted uppercase tracking-widest">Academic Project — UniCesumar (ADS)</p>
                   </div>
                   <div className="flex gap-3">
-                    <a href="https://github.com/aldemirsalesdev/sistema-de-acervo-em-c" target="_blank" rel="noopener noreferrer" className="text-text-muted hover:text-white transition-colors">
-                      <Github size={18} />
+                    <a href="https://github.com/aldemirsalesdev/sistema-de-acervo-em-c" target="_blank" rel="noopener noreferrer" className="text-white hover:text-white/80 transition-colors">
+                      <Github size={18} className="text-white" />
                     </a>
-                    <a href="https://github.com/aldemirsalesdev/sistema-de-acervo-em-c" target="_blank" rel="noopener noreferrer" className="text-text-muted hover:text-white transition-colors">
-                      <ExternalLink size={18} />
+                    <a href="https://github.com/aldemirsalesdev/sistema-de-acervo-em-c" target="_blank" rel="noopener noreferrer" className="text-white hover:text-white/80 transition-colors">
+                      <ExternalLink size={18} className="text-white" />
                     </a>
                   </div>
                 </div>
@@ -230,11 +437,29 @@ export default function App() {
                 <p className="text-sm text-text-muted">
                   Sinta-se à vontade para entrar em contato para oportunidades ou colaborações.
                 </p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <a href="mailto:aldemirsalesmoreira@gmail.com" className="p-4 border border-border hover:border-white/30 transition-colors flex items-center gap-3">
-                    <Mail size={16} className="text-text-muted" />
-                    <span className="text-xs font-mono">aldemirsalesmoreira@gmail.com</span>
-                  </a>
+                <div className="grid grid-cols-1 gap-4">
+                  <div className="p-4 border border-border/80 hover:border-white transition-colors flex items-center justify-between text-white bg-white/5 rounded">
+                    <a href="mailto:aldemirsalesmoreira@gmail.com" className="flex items-center gap-3">
+                      <Mail size={16} className="text-white" />
+                      <span className="text-xs font-mono text-white font-medium">aldemirsalesmoreira@gmail.com</span>
+                    </a>
+                    <button
+                      onClick={handleCopyEmail}
+                      className="flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-white/20 border border-white/20 text-[10px] font-mono text-white rounded transition-all"
+                    >
+                      {copiedEmail ? (
+                        <>
+                          <Check size={12} className="text-emerald-400" />
+                          <span className="text-emerald-400">Copiado!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy size={12} className="text-white" />
+                          <span>Copiar</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
               </section>
             </motion.div>
@@ -243,23 +468,58 @@ export default function App() {
 
         {/* Sidebar */}
         <div className="space-y-6">
-          <section className="simple-card space-y-6">
+          <section className="simple-card space-y-4">
             <h2 className="text-[10px] font-mono tracking-[0.3em] text-text-muted uppercase font-bold">Socials</h2>
-            <div className="flex flex-col gap-4">
-              <a href="https://github.com/aldemirsalesdev" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between text-xs text-text-muted hover:text-white transition-colors group">
+            <div className="flex flex-col gap-3">
+              <a href="https://github.com/aldemirsalesdev" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between text-xs text-white hover:text-white/80 transition-colors group">
                 <div className="flex items-center gap-3">
-                  <Github size={16} />
-                  <span>GitHub</span>
+                  <Github size={16} className="text-white" />
+                  <span className="font-medium text-white">GitHub</span>
                 </div>
-                <ExternalLink size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                <ExternalLink size={12} className="text-white opacity-60 group-hover:opacity-100 transition-opacity" />
               </a>
-              <a href="https://www.linkedin.com/in/aldemirsales/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between text-xs text-text-muted hover:text-white transition-colors group">
+              <a href="https://www.linkedin.com/in/aldemirsales/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between text-xs text-white hover:text-white/80 transition-colors group">
                 <div className="flex items-center gap-3">
-                  <Linkedin size={16} />
-                  <span>LinkedIn</span>
+                  <Linkedin size={16} className="text-white" />
+                  <span className="font-medium text-white">LinkedIn</span>
                 </div>
-                <ExternalLink size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                <ExternalLink size={12} className="text-white opacity-60 group-hover:opacity-100 transition-opacity" />
               </a>
+            </div>
+          </section>
+
+          <section className="simple-card space-y-4">
+            <h2 className="text-[10px] font-mono tracking-[0.3em] text-text-muted uppercase font-bold">Idiomas</h2>
+            <div className="space-y-3 font-mono text-xs">
+              <div className="flex items-center justify-between border-b border-white/5 pb-2.5">
+                <div>
+                  <span className="text-white font-medium block">Português</span>
+                  <span className="text-[10px] text-text-muted block">Língua Materna</span>
+                </div>
+                <span className="px-2.5 py-1 bg-white/5 border border-white/10 text-white/90 text-[10px] rounded font-mono whitespace-nowrap">
+                  Nativo
+                </span>
+              </div>
+              <div className="flex items-center justify-between">
+                <div>
+                  <span className="text-white font-medium block">Inglês</span>
+                  <span className="text-[10px] text-text-muted block">Leitura Técnica</span>
+                </div>
+                <span className="px-2.5 py-1 bg-white/5 border border-white/10 text-white/90 text-[10px] rounded font-mono whitespace-nowrap">
+                  Básico
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <section className="simple-card space-y-4">
+            <h2 className="text-[10px] font-mono tracking-[0.3em] text-text-muted uppercase font-bold">Soft Skills</h2>
+            <div className="flex flex-wrap gap-2">
+              {['Trabalho em equipe', 'Capacidade analítica', 'Organização', 'Comunicação', 'Resolução de problemas', 'Proatividade'].map((skill) => (
+                <span key={skill} className="px-2.5 py-1 bg-white/5 border border-white/10 text-[10px] font-mono text-white font-medium hover:border-white/30 transition-all">
+                  {skill}
+                </span>
+              ))}
             </div>
           </section>
         </div>
@@ -271,6 +531,7 @@ export default function App() {
           © 2026 <span className="text-white">Aldemir Sales</span> — Todos os direitos reservados
         </div>
       </footer>
+      </div>
     </div>
   );
 }
