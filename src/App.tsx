@@ -21,15 +21,25 @@ import {
   Server,
   Copy,
   Check,
-  FileText
+  FileText,
+  Eye,
+  Sparkles
 } from 'lucide-react';
 import TechBackground from './components/TechBackground';
 import TerminalDrawer from './components/TerminalDrawer';
+import ResumindPreviewModal from './components/ResumindPreviewModal';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('about');
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+  const [previewTab, setPreviewTab] = useState<'presentation' | 'details'>('presentation');
   const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const openPreview = (tab: 'presentation' | 'details' = 'presentation') => {
+    setPreviewTab(tab);
+    setIsPreviewOpen(true);
+  };
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText('aldemirsalesmoreira@gmail.com');
@@ -45,6 +55,13 @@ export default function App() {
       <TerminalDrawer 
         isOpen={isTerminalOpen} 
         onClose={() => setIsTerminalOpen(false)} 
+        onOpenResumind={() => openPreview('presentation')}
+      />
+
+      <ResumindPreviewModal 
+        isOpen={isPreviewOpen} 
+        onClose={() => setIsPreviewOpen(false)} 
+        initialTab={previewTab}
       />
 
       <div className="relative z-10 min-h-screen max-w-5xl mx-auto p-4 md:p-12 space-y-8 overflow-x-hidden">
@@ -300,84 +317,91 @@ export default function App() {
               className="space-y-6 w-full"
             >
               {/* Resumind Project */}
-              <section className="simple-card space-y-6 group hover:border-white/30 transition-colors">
-                <div className="flex justify-between items-start">
-                  <div className="space-y-1">
+              <section 
+                className="simple-card space-y-4 hover:border-white/30 transition-all cursor-pointer group/card"
+                onClick={() => openPreview('presentation')}
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-xl font-bold">Resumind | Análise ATS</h3>
+                      <h3 className="text-xl font-bold text-white group-hover/card:text-white transition-colors truncate">Resumind | Análise ATS</h3>
                     </div>
-                    <p className="text-[10px] font-mono text-text-muted uppercase tracking-widest">Full Stack & AI Platform</p>
+                    <p className="text-[10px] font-mono text-text-muted uppercase tracking-widest mt-0.5 truncate">Plataforma Full Stack & AI</p>
                   </div>
-                  <div className="flex gap-3">
-                    <a href="https://github.com/aldemirsalesdev/resumind" target="_blank" rel="noopener noreferrer" className="text-white hover:text-white/80 transition-colors" title="Código-fonte no GitHub">
-                      <Github size={18} className="text-white" />
+
+                  <div className="flex items-center gap-2 shrink-0" onClick={(e) => e.stopPropagation()}>
+                    <button 
+                      onClick={() => openPreview('presentation')}
+                      className="flex items-center gap-1.5 px-3.5 py-1.5 bg-white text-black hover:bg-white/90 transition-all text-xs font-semibold rounded cursor-pointer shadow-sm shrink-0"
+                    >
+                      <Eye size={13} />
+                      <span className="whitespace-nowrap">Ver Apresentação</span>
+                    </button>
+                    <a 
+                      href="https://github.com/aldemirsalesdev/resumind" 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="p-1.5 text-white/70 hover:text-white transition-colors shrink-0" 
+                      title="GitHub"
+                    >
+                      <Github size={18} />
                     </a>
-                    <a href="https://resumind.site" target="_blank" rel="noopener noreferrer" className="text-white hover:text-white/80 transition-colors" title="Acessar resumind.site">
-                      <ExternalLink size={18} className="text-white" />
+                    <a 
+                      href="https://resumind.site" 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="p-1.5 text-white/70 hover:text-white transition-colors shrink-0" 
+                      title="Website"
+                    >
+                      <ExternalLink size={18} />
                     </a>
                   </div>
+                </div>
+
+                {/* Clean Frame Preview */}
+                <div className="relative rounded-lg border border-white/10 overflow-hidden bg-[#050507]">
+                  <div className="px-3 py-1.5 bg-[#121215] border-b border-white/10 flex items-center justify-between text-[10px] font-mono text-white/50">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-red-500/80" />
+                      <span className="w-2 h-2 rounded-full bg-yellow-500/80" />
+                      <span className="w-2 h-2 rounded-full bg-emerald-500/80" />
+                      <span className="text-white/40 ml-1 font-sans">resumind.site</span>
+                    </div>
+                    <span className="text-white/40 font-mono">Clique para ver apresentação completa →</span>
+                  </div>
+                  <img 
+                    src="/resumind-landing.png" 
+                    alt="Resumind Landing Page Preview" 
+                    className="w-full h-auto object-cover group-hover/card:scale-[1.01] transition-transform duration-300"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                      const parent = e.currentTarget.parentElement;
+                      if (parent && !parent.querySelector('.app-img-fallback')) {
+                        const div = document.createElement('div');
+                        div.className = 'app-img-fallback p-8 text-center space-y-2 font-mono text-xs text-white/60';
+                        div.innerHTML = `
+                          <div class="text-white font-bold">📷 Captura Real da Landing Page</div>
+                          <div class="text-[10px] text-text-muted">Aguardando envio do arquivo /public/resumind-landing.png</div>
+                        `;
+                        parent.appendChild(div);
+                      }
+                    }}
+                  />
                 </div>
 
                 <p className="text-sm text-text-muted leading-relaxed">
-                  O Resumind é uma plataforma que analisa e otimiza currículos utilizando Inteligência Artificial e critérios inspirados em sistemas ATS, amplamente utilizados por empresas no processo de recrutamento. A plataforma identifica oportunidades de melhoria, fornece recomendações objetivas e ajuda candidatos a aumentar as chances de aprovação nas etapas iniciais de processos seletivos.
+                  Plataforma Full Stack para análise e otimização de currículos utilizando Inteligência Artificial e critérios inspirados em sistemas ATS.
                 </p>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-border/50">
-                  <div className="space-y-3">
-                    <h4 className="text-[10px] font-mono text-white uppercase tracking-widest">Destaques & Arquitetura</h4>
-                    <ul className="text-[11px] text-text-muted space-y-2">
-                      <li className="flex items-start gap-2">• Processamento e parsing de documentos (PDF Parse, Mammoth, Multer)</li>
-                      <li className="flex items-start gap-2">• Autenticação e persistência de dados (Firebase Auth & Firestore)</li>
-                      <li className="flex items-start gap-2">• Arquitetura Full Stack com segurança (Helmet, CORS, Rate Limiting)</li>
-                      <li className="flex items-start gap-2">• Integração de APIs de IA (Google Gemini API & Groq)</li>
-                    </ul>
+                <div className="pt-3 border-t border-white/10 space-y-2">
+                  <span className="text-[10px] font-mono text-white/50 uppercase tracking-widest block font-semibold">Tecnologias</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {['React', 'TypeScript', 'Node.js', 'Express', 'Python', 'Gemini API', 'Groq', 'Firebase'].map(tag => (
+                      <span key={tag} className="px-2.5 py-1 bg-white/5 border border-white/10 text-[10px] font-mono text-white font-medium rounded">
+                        {tag}
+                      </span>
+                    ))}
                   </div>
-                  <div className="space-y-3">
-                    <h4 className="text-[10px] font-mono text-white uppercase tracking-widest">Tecnologias Principais</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {[
-                        'Python',
-                        'TypeScript',
-                        'Node.js',
-                        'Firebase',
-                        'React',
-                        'Gemini API',
-                        'Groq'
-                      ].map(tag => (
-                        <span key={tag} className="px-2 py-1 bg-white/5 border border-border text-[9px] font-mono text-text-muted">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-3.5 bg-white/5 border border-border/60 rounded space-y-2 text-text-muted">
-                  <p className="text-[11px] font-mono text-white uppercase tracking-wider font-semibold">Transparência & Aprendizado</p>
-                  <p className="text-xs leading-relaxed">
-                    Utilizei Inteligência Artificial durante o desenvolvimento como ferramenta de apoio para pesquisa, validação de abordagens e revisão de implementações. Todas as decisões de arquitetura, implementação, testes, depuração e evolução do projeto passaram pela minha análise ao longo de quase dois meses de desenvolvimento contínuo.
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3 text-xs font-mono pt-2 border-t border-border/30">
-                  <a 
-                    href="https://resumind.site" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-white/5 border border-border/80 text-white hover:bg-white/10 hover:border-white transition-all rounded font-medium"
-                  >
-                    <ExternalLink size={14} className="text-white" />
-                    <span>resumind.site</span>
-                  </a>
-                  <a 
-                    href="https://github.com/aldemirsalesdev/resumind" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-white/5 border border-border/80 text-white hover:bg-white/10 hover:border-white transition-all rounded font-medium"
-                  >
-                    <Github size={14} className="text-white" />
-                    <span>github.com/aldemirsalesdev/resumind</span>
-                  </a>
                 </div>
               </section>
               <section className="simple-card space-y-6 group hover:border-white/30 transition-colors">
@@ -432,25 +456,29 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               className="space-y-6 w-full"
             >
-              <section className="simple-card space-y-6">
-                <h2 className="text-[10px] font-mono tracking-[0.3em] text-text-muted uppercase font-bold">Contact_Me</h2>
-                <p className="text-sm text-text-muted">
-                  Sinta-se à vontade para entrar em contato para oportunidades ou colaborações.
-                </p>
-                <div className="grid grid-cols-1 gap-4">
-                  <div className="p-4 border border-border/80 hover:border-white transition-colors flex items-center justify-between text-white bg-white/5 rounded">
-                    <a href="mailto:aldemirsalesmoreira@gmail.com" className="flex items-center gap-3">
-                      <Mail size={16} className="text-white" />
-                      <span className="text-xs font-mono text-white font-medium">aldemirsalesmoreira@gmail.com</span>
+              <section className="simple-card space-y-5">
+                <div>
+                  <h2 className="text-[10px] font-mono tracking-[0.3em] text-text-muted uppercase font-bold">Contact_Me</h2>
+                  <p className="text-sm text-text-muted mt-1">
+                    Sinta-se à vontade para entrar em contato para oportunidades, conexões ou colaborações.
+                  </p>
+                </div>
+                
+                <div className="grid grid-cols-1 gap-3">
+                  {/* Email */}
+                  <div className="p-3.5 border border-border/80 hover:border-white/40 transition-colors flex items-center justify-between text-white bg-white/5 rounded">
+                    <a href="mailto:aldemirsalesmoreira@gmail.com" className="flex items-center gap-3 min-w-0">
+                      <Mail size={16} className="text-white shrink-0" />
+                      <span className="text-xs font-mono text-white font-medium truncate">aldemirsalesmoreira@gmail.com</span>
                     </a>
                     <button
                       onClick={handleCopyEmail}
-                      className="flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-white/20 border border-white/20 text-[10px] font-mono text-white rounded transition-all"
+                      className="flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-white/20 border border-white/20 text-[10px] font-mono text-white rounded transition-all shrink-0 ml-2 cursor-pointer"
                     >
                       {copiedEmail ? (
                         <>
                           <Check size={12} className="text-emerald-400" />
-                          <span className="text-emerald-400">Copiado!</span>
+                          <span className="text-emerald-400 font-semibold">Copiado!</span>
                         </>
                       ) : (
                         <>
@@ -460,6 +488,34 @@ export default function App() {
                       )}
                     </button>
                   </div>
+
+                  {/* LinkedIn */}
+                  <a 
+                    href="https://www.linkedin.com/in/aldemirsales/" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="p-3.5 border border-border/80 hover:border-white/40 transition-colors flex items-center justify-between text-white bg-white/5 rounded group"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <Linkedin size={16} className="text-white shrink-0" />
+                      <span className="text-xs font-mono text-white font-medium truncate">linkedin.com/in/aldemirsales</span>
+                    </div>
+                    <ExternalLink size={13} className="text-white/60 group-hover:text-white transition-colors shrink-0 ml-2" />
+                  </a>
+
+                  {/* GitHub */}
+                  <a 
+                    href="https://github.com/aldemirsalesdev" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="p-3.5 border border-border/80 hover:border-white/40 transition-colors flex items-center justify-between text-white bg-white/5 rounded group"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <Github size={16} className="text-white shrink-0" />
+                      <span className="text-xs font-mono text-white font-medium truncate">github.com/aldemirsalesdev</span>
+                    </div>
+                    <ExternalLink size={13} className="text-white/60 group-hover:text-white transition-colors shrink-0 ml-2" />
+                  </a>
                 </div>
               </section>
             </motion.div>
@@ -468,26 +524,6 @@ export default function App() {
 
         {/* Sidebar */}
         <div className="space-y-6">
-          <section className="simple-card space-y-4">
-            <h2 className="text-[10px] font-mono tracking-[0.3em] text-text-muted uppercase font-bold">Socials</h2>
-            <div className="flex flex-col gap-3">
-              <a href="https://github.com/aldemirsalesdev" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between text-xs text-white hover:text-white/80 transition-colors group">
-                <div className="flex items-center gap-3">
-                  <Github size={16} className="text-white" />
-                  <span className="font-medium text-white">GitHub</span>
-                </div>
-                <ExternalLink size={12} className="text-white opacity-60 group-hover:opacity-100 transition-opacity" />
-              </a>
-              <a href="https://www.linkedin.com/in/aldemirsales/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between text-xs text-white hover:text-white/80 transition-colors group">
-                <div className="flex items-center gap-3">
-                  <Linkedin size={16} className="text-white" />
-                  <span className="font-medium text-white">LinkedIn</span>
-                </div>
-                <ExternalLink size={12} className="text-white opacity-60 group-hover:opacity-100 transition-opacity" />
-              </a>
-            </div>
-          </section>
-
           <section className="simple-card space-y-4">
             <h2 className="text-[10px] font-mono tracking-[0.3em] text-text-muted uppercase font-bold">Idiomas</h2>
             <div className="space-y-3 font-mono text-xs">

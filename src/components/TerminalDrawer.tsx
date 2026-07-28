@@ -4,6 +4,7 @@ import { Terminal as TerminalIcon, X, Maximize2, Minimize2, CornerDownLeft } fro
 interface TerminalDrawerProps {
   isOpen: boolean;
   onClose: () => void;
+  onOpenResumind?: () => void;
 }
 
 interface CommandHistory {
@@ -11,7 +12,7 @@ interface CommandHistory {
   output: string | React.ReactNode;
 }
 
-export default function TerminalDrawer({ isOpen, onClose }: TerminalDrawerProps) {
+export default function TerminalDrawer({ isOpen, onClose, onOpenResumind }: TerminalDrawerProps) {
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<CommandHistory[]>([
     {
@@ -53,12 +54,73 @@ export default function TerminalDrawer({ isOpen, onClose }: TerminalDrawerProps)
           <div className="space-y-1 text-xs font-mono text-white/80">
             <p className="text-white font-bold">Comandos disponíveis:</p>
             <p><span className="text-emerald-400">help</span> - Exibe esta lista de comandos</p>
+            <p><span className="text-emerald-400">1</span> / <span className="text-emerald-400">resumind</span> - Abre o projeto Resumind | Análise ATS</p>
+            <p><span className="text-emerald-400">2</span> / <span className="text-emerald-400">livros</span> - Exibe o Sistema de Gerenciamento em C</p>
             <p><span className="text-emerald-400">about</span> - Resumo profissional de Aldemir Sales</p>
             <p><span className="text-emerald-400">skills</span> - Habilidades técnicas e stack principal</p>
-            <p><span className="text-emerald-400">projects</span> - Lista os projetos (Resumind & Sistema de Gerenciamento de Livros)</p>
+            <p><span className="text-emerald-400">projects</span> - Lista todos os projetos disponíveis</p>
             <p><span className="text-emerald-400">contact</span> - E-mail, LinkedIn e GitHub</p>
             <p><span className="text-emerald-400">whoami</span> - Identificação do visitante</p>
             <p><span className="text-emerald-400">clear</span> - Limpa a tela do terminal</p>
+          </div>
+        );
+        break;
+
+      case '1':
+      case '01':
+      case 'resumind':
+      case 'open 1':
+      case 'open resumind':
+      case 'resumind.site':
+        if (onOpenResumind) {
+          onOpenResumind();
+        }
+        output = (
+          <div className="space-y-1.5 text-xs font-mono text-white/90">
+            <p className="text-emerald-400 font-bold">🚀 Resumind | Análise ATS</p>
+            <p className="text-white/80">Abrindo a apresentação e os detalhes do projeto Resumind...</p>
+            <div className="pt-1 flex flex-wrap gap-2">
+              <a 
+                href="https://resumind.site" 
+                target="_blank" 
+                rel="noreferrer" 
+                className="inline-flex items-center gap-1 px-2.5 py-1 bg-white text-black font-semibold rounded text-[11px] hover:bg-white/90"
+              >
+                Visitar site ao vivo (resumind.site)
+              </a>
+              <a 
+                href="https://github.com/aldemirsalesdev/resumind" 
+                target="_blank" 
+                rel="noreferrer" 
+                className="inline-flex items-center gap-1 px-2.5 py-1 bg-white/10 border border-white/20 text-white rounded text-[11px] hover:bg-white/20"
+              >
+                Repositório GitHub
+              </a>
+            </div>
+          </div>
+        );
+        break;
+
+      case '2':
+      case '02':
+      case 'livros':
+      case 'open 2':
+      case 'open livros':
+      case 'gerenciamento':
+        output = (
+          <div className="space-y-1.5 text-xs font-mono text-white/90">
+            <p className="text-emerald-400 font-bold">📚 Sistema de Gerenciamento de Livros em C</p>
+            <p className="text-white/80">Projeto acadêmico com nota máxima em C utilizando Structs, Bubble Sort e Pesquisa Binária.</p>
+            <div className="pt-1">
+              <a 
+                href="https://github.com/aldemirsalesdev" 
+                target="_blank" 
+                rel="noreferrer" 
+                className="inline-flex items-center gap-1 px-2.5 py-1 bg-white/10 border border-white/20 text-white rounded text-[11px] hover:bg-white/20"
+              >
+                Ver no GitHub
+              </a>
+            </div>
           </div>
         );
         break;
@@ -83,14 +145,16 @@ export default function TerminalDrawer({ isOpen, onClose }: TerminalDrawerProps)
 
       case 'projects':
         output = (
-          <div className="text-xs font-mono text-white/90 space-y-2">
+          <div className="text-xs font-mono text-white/90 space-y-2.5">
             <div>
               <p className="text-emerald-400 font-bold">1. Resumind | Análise ATS (resumind.site)</p>
               <p className="text-text-muted">Plataforma Full Stack & IA para otimização de currículos com Python, TS, Node, Firebase e Gemini API.</p>
+              <p className="text-[11px] text-white/50 mt-0.5">↳ Digite <span className="text-white font-bold">1</span> ou <span className="text-white font-bold">resumind</span> para abrir a apresentação</p>
             </div>
             <div>
               <p className="text-emerald-400 font-bold">2. Sistema de Gerenciamento de Livros em C</p>
               <p className="text-text-muted">Projeto acadêmico nota máxima em C com Structs, Bubble Sort e Pesquisa Binária.</p>
+              <p className="text-[11px] text-white/50 mt-0.5">↳ Digite <span className="text-white font-bold">2</span> ou <span className="text-white font-bold">livros</span> para ver detalhes</p>
             </div>
           </div>
         );
