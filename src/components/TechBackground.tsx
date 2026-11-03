@@ -20,12 +20,12 @@ export default function TechBackground() {
     handleResize();
     window.addEventListener('resize', handleResize);
 
-    // Tech tokens representing Dev, Linux & Cyber
+    // Tech tokens representing Dev, Systems & Cloud
     const techTokens = [
-      '</>', 'sudo', 'chmod', '01', 'kernel', 'ssh', 'OWASP',
-      'API', 'bash', 'python', 'ts', 'git', 'firewall', 'RSA',
-      'AES-256', 'Linux', 'sysctl', 'root', 'bot', '0x1A', '{ }',
-      '#!', 'grep', 'n8n', 'AWS'
+      '</>', 'docker', 'sql', '01', 'cloud', 'jwt', 'OWASP',
+      'API', 'node', 'python', 'ts', 'git', 'express', 'RSA',
+      'AES-256', 'fastapi', 'zod', 'http', 'react', '0x1A', '{ }',
+      'json', 'aws', 'n8n', 'REST'
     ];
 
     const fontSize = 12;
@@ -94,7 +94,7 @@ export default function TechBackground() {
 
       {/* Cyber Corner Crosshairs Overlay */}
       <div className="absolute top-4 left-4 text-white/10 font-mono text-[10px]">
-        + [SYS_ENV: LINUX_X86_64]
+        + [SYS_ENV: PROD_X86_64]
       </div>
       <div className="absolute top-4 right-4 text-white/10 font-mono text-[10px]">
         [PORT: 443 / HTTPS] +
