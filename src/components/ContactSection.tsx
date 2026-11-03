@@ -159,7 +159,7 @@ export default function ContactSection() {
         <footer className="pt-6 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between text-xs font-consolas text-zinc-400 gap-3 text-center sm:text-left">
           <p>© 2026 Aldemir Sales • Desenvolvedor Full Stack em Formação</p>
           <p className="text-zinc-500">
-            Desenvolvido com React & TypeScript <span className="text-zinc-600">•</span> Desenvolvido com auxílio de IA
+            Desenvolvido com React, TypeScript e auxílio de IA <span className="text-zinc-600"></span>
           </p>
         </footer>
       </FadeInUp>
