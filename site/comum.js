@@ -46,3 +46,5 @@ document.addEventListener("click", async e => {
   const v = e.target.closest("[data-ver]"); if (v) return abrir(PROJETOS.find(p => p.id === v.dataset.ver));
   const c = e.target.closest("[data-copiar]"); if (c) { try { await navigator.clipboard.writeText(PERFIL.email); c.textContent = "E-mail copiado"; } catch { c.textContent = "Copie o e-mail ao lado"; } setTimeout(() => c.textContent = "Copiar e-mail", 2200); }
 });
+// O contorno de foco so aparece para quem navega com Tab, nunca no clique
+addEventListener("keydown", e => { if (e.key === "Tab") document.documentElement.classList.add("teclado"); }, true); addEventListener("pointerdown", () => document.documentElement.classList.remove("teclado"), true);
