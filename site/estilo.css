@@ -159,12 +159,11 @@ main,.todos{background:var(--f)}html.nofim,.nofim body{background:#f4f4f2}
 .rato .bo{animation:bota 5s linear infinite both}@keyframes bota{0%,56%,66%,73%,83%,100%{opacity:0}57%,65%,74%,82%{opacity:1}}
 .rato .ck{transform-origin:16px 16px;animation:aperta 5s ease-in-out infinite}@keyframes aperta{0%,55%,69%,87%,100%{transform:none}59%,64%,76%,81%{transform:scale(.9)}}
 .tx b{font-weight:inherit}.tx .t1{animation:luz1 5s ease-in-out infinite}@keyframes luz1{0%,48%,97%,100%{color:var(--s)}5%,41%{color:var(--t)}}.tx .t2{animation:luz2 5s ease-in-out infinite}@keyframes luz2{0%,51%,94%,100%{color:var(--s)}57%,86%{color:var(--t)}}
-.arr *{transform-origin:36px 14px}.arr .rd{animation:dedo 2.8s cubic-bezier(.45,0,.2,1) infinite}@keyframes dedo{0%,14%{transform:none;opacity:1}52%{transform:translateX(-16px);opacity:1}64%{transform:translateX(-16px);opacity:0}65%,74%{transform:none;opacity:0}86%,100%{transform:none;opacity:1}}
+.arr *{transform-origin:24px 14px}.arr .rd{animation:dedo 2.8s cubic-bezier(.45,0,.2,1) infinite}@keyframes dedo{0%,14%{transform:none;opacity:1}52%{transform:translateX(-16px);opacity:1}64%{transform:translateX(-16px);opacity:0}65%,74%{transform:none;opacity:0}86%,100%{transform:none;opacity:1}}
 .arr .ra{animation:rastro 2.8s cubic-bezier(.45,0,.2,1) infinite}@keyframes rastro{0%,14%{transform:scaleX(0);opacity:0}30%{opacity:.28}52%{transform:none;opacity:.25}66%,100%{transform:none;opacity:0}}
-.arr .s1,.arr .s2{opacity:.45}
 .vai .fita .pj{animation:espia 1.1s 2.7s cubic-bezier(.45,0,.2,1)}@keyframes espia{0%,100%{translate:0}45%{translate:-22px}}
 @media(min-width:900px) and (max-width:1240px){.idx p>span{display:inline-flex;font-size:15.5px}.idx .pt{display:none}}
-@media(max-width:899px){.tit{align-items:center}}@media(max-width:380px){.tit h2{font-size:26px}.tit span{font-size:14.5px;gap:6px}.arr{width:38px}}
+@media(max-width:899px){.tit{align-items:center}}@media(max-width:380px){.tit h2{font-size:26px}.tit span{font-size:14.5px;gap:6px}.arr{width:25px}}
 
 /* Notebook que abre: tampa, mesa (teclado) e frente. As posicoes sao calculadas no site.js, em numeros, para sair igual em todo navegador */
 .tampa,.mesa,.frente{position:absolute;left:0;right:0;bottom:var(--bh,17px);transform-origin:50% 100%;pointer-events:none;will-change:transform}
