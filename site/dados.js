@@ -41,7 +41,7 @@ window.PROJETOS = [
     video:"v-videos.mp4", capa:"p-videos.jpg", rolagemCelular:"lm-videos.jpg",
     imagens:[["videos.jpg","Página inicial"],["videos-2.jpg","Estilos de vídeo"],["videos-4.jpg","Bônus e extras"],["m-videos.jpg","No celular"]] },
   { id:"p3ppa", grupo:"Aplicativos", destaque:4, nome:"Painel P3PPA", tipo:"Aplicativo para Windows, projeto para cliente", cor:"#1b2560",
-    texto:"Pedido de um cliente: um programa de macros com entrada por chave, licença por tempo e teclas de atalho. Fiz a interface, cuidei da segurança do app e integrei com o macro. Os ajustes ficam salvos.",
+    texto:"Pedido de um cliente: um programa de macros com entrada por chave, licença por tempo e teclas de atalho. Interface, segurança do app e integração com o macro desenvolvidas com auxílio do Claude. Os ajustes ficam salvos.",
     tec:["Python","PySide6","PyInstaller"],
     video:"v-p3ppa.mp4", capa:"p-p3ppa.jpg",
     imagens:[["p3ppa.jpg","Início"],["p3ppa-2.jpg","Ajustes de um recurso"],["p3ppa-3.jpg","Outro recurso"],["p3ppa-4.jpg","Licença"]] },
