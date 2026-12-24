@@ -25,7 +25,7 @@ window.PROJETOS = [
     texto:"Fila no balcão não espera. Fiz um caixa que anda pelo teclado: lança o produto, soma e recebe em dinheiro, cartão ou PIX. Hoje roda em 5 mercadinhos de bairro do cliente.",
     tec:["Com auxílio do Codex"], imagens:[["caixa.jpg","Venda em andamento"],["caixa-2.jpg","Pagamento"]] },
   { id:"login", grupo:"Sistemas", destaque:3, nome:"Login e painel", tipo:"Sistema em uso em 5 mercados", cor:"#123c22", icone:"M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2.5",
-    texto:"Dono e caixa não devem ver as mesmas coisas. Fiz a entrada separada por tipo de acesso e o painel com produtos, usuários, pedidos e relatórios. Cuidei da segurança em cada etapa.",
+    texto:"Dono e caixa não devem ver as mesmas coisas. Fiz a entrada separada por tipo de acesso e o painel com produtos, usuários, pedidos e relatórios. Cada tipo de usuário vê só o que precisa.",
     tec:["Com auxílio do Codex"], imagens:[["login-2.jpg","Painel do administrador"],["login.jpg","Tela de login"]] },
   { id:"kit", grupo:"Sites", nome:"Kit Financeiro 2027", tipo:"Página de vendas, projeto para cliente", cor:"#0c1a6e",
     texto:"Janeiro junta IPVA, IPTU, matrícula e cartão. A página mostra esse aperto na prática: com o 13º a conta fica no azul, sem ele vai para o vermelho. A pessoa entende a planilha antes de comprar.",
