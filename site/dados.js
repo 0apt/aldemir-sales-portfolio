@@ -17,7 +17,7 @@ window.PROJETOS = [
   { id:"resumind", grupo:"Sistemas", destaque:1, nome:"Resumind", tipo:"Projeto pessoal, gratuito", cor:"#0f1113",
     texto:"Muita gente é barrada pelo ATS, o robô das empresas, antes de alguém ler o currículo. O Resumind dá uma nota, mostra o que corrigir e entrega pronto em PDF ou Word. Fiz e deixei de graça para quem precisar.",
     tec:["React","TypeScript","Node.js","Python","Tailwind CSS"],
-    site:"https://resumind.site", repo:"https://github.com/0apt/resumind",
+    site:"https://resumind.site", repo:"https://github.com/pwnip/resumind",
     celular:"m-resumind.jpg",
     video:"v-resumind.mp4", capa:"p-resumind.jpg",
     imagens:[["resumind.jpg","Página inicial"],["resumind-2.jpg","Envio do currículo"],["resumind-3.jpg","Análise e editor"],["resumind-4.jpg","Revisão final"],["resumind-5.jpg","Escolha do modelo"],["resumind-6.jpg","Painel do usuário"],["m-resumind.jpg","No celular"]] },
@@ -36,7 +36,7 @@ window.PROJETOS = [
   { id:"agro", grupo:"Sites", destaque:5, nome:"Agro Esporte Clube", tipo:"Site, projeto para cliente", cor:"#0e2e1a",
     texto:"O torcedor acha tudo em uma página só: loja, WhatsApp, site oficial e redes do clube. Cuidei do visual, do domínio e da publicação.",
     tec:["HTML5","CSS3","JavaScript"],
-    site:"https://agroesporteclubelinks.com.br", repo:"https://github.com/0apt/agro-esporte-clube",
+    site:"https://agroesporteclubelinks.com.br", repo:"https://github.com/pwnip/agro-esporte-clube",
     celular:"m-agro.jpg",
     video:"v-agro.mp4", capa:"p-agro.jpg", rolagemCelular:"lm-agro.jpg",
     imagens:[["agro.jpg","Página inicial"],["m-agro.jpg","No celular"]] },
@@ -86,7 +86,7 @@ window.PROJETOS = [
 window.PERFIL = {
   whatsapp:"5521979760274", // com 55 e DDD, so numeros
   email:"aldemirsalesmoreira@gmail.com",
-  github:"https://github.com/0apt",
+  github:"https://github.com/pwnip",
   linkedin:"https://linkedin.com/in/aldemirsales",
   // Cada grupo vira um bloco da secao Stacks. Os nomes dos icones estao no fim do arquivo.
   // icone, nome e, se quiser, uma nota. Sem nota, o site procura sozinho em quais projetos voce usou.
